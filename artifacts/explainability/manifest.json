@@ -1,0 +1,28 @@
+{
+  "figures": {
+    "optimization": [
+      "baseline_vs_tuned_errors.png",
+      "baseline_vs_tuned_metrics.png",
+      "search_effects_logistic_regression.png",
+      "search_effects_random_forest.png",
+      "search_effects_xgboost.png",
+      "threshold_confusion_matrices_tuned_random_forest.png",
+      "threshold_selection_tuned_random_forest.png"
+    ],
+    "explainability": [
+      "builtin_importance.png",
+      "importance_comparison_across_models_and_methods.png",
+      "noise_feature_bias_demo.png",
+      "partial_dependence_raw_sensors.png",
+      "permutation_importance_model_inputs.png",
+      "permutation_importance_raw_inputs.png",
+      "shap_bar_random_forest.png",
+      "shap_bar_xgboost.png",
+      "shap_dependence_random_forest.png",
+      "shap_local_explanations_random_forest.png",
+      "shap_summary_random_forest.png",
+      "shap_summary_xgboost.png"
+    ]
+  },
+  "note": "Figures live in visualizations/optimization and visualizations/explainability. SHAP values describe the model, not causes of failure."
+}

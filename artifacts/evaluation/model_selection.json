@@ -1,0 +1,77 @@
+{
+  "frozen_at_utc": "2026-12-13T09:42:24.057762+00:00",
+  "status": "FROZEN before the held-out test set was opened. Do not edit.",
+  "selected_model": "Random Forest",
+  "imbalance_handling": "none",
+  "model_settings": "RandomForestClassifier(min_samples_leaf=2, n_estimators=300, n_jobs=-1,\n                       random_state=42)",
+  "selection_rule": [
+    "Rank candidates by development PR-AUC.",
+    "Treat models as tied if the 95% paired-bootstrap interval of the PR-AUC difference contains 0.",
+    "Among tied models prefer the one with finer threshold control (more distinct scores).",
+    "Report tied alternatives explicitly."
+  ],
+  "tied_with_leader": [
+    "Decision Tree",
+    "Random Forest"
+  ],
+  "primary_operating_point": "A",
+  "operating_points": {
+    "default": {
+      "name": "Default threshold 0.5",
+      "rule": "no objective",
+      "threshold": 0.5,
+      "dev_recall": 0.8019680196801969,
+      "dev_precision": 0.9731408819133035,
+      "dev_fpr": 0.000776297063009445,
+      "dev_f1": 0.8793004266688477
+    },
+    "A": {
+      "name": "Inspection-budget early warning",
+      "rule": "recall max, false-alarm rate <= 0.5 %",
+      "threshold": 0.305,
+      "dev_recall": 0.8425584255842559,
+      "dev_precision": 0.8760119061130461,
+      "dev_fpr": 0.004183378617328676,
+      "dev_f1": 0.8589462068756991
+    },
+    "B": {
+      "name": "Balanced",
+      "rule": "F1 max",
+      "threshold": 0.555,
+      "dev_recall": 0.7970479704797048,
+      "dev_precision": 0.9893314815983839,
+      "dev_fpr": 0.0003018933022814508,
+      "dev_f1": 0.882837069253931
+    },
+    "C": {
+      "name": "Alarm-trust first",
+      "rule": "recall max, precision >= 0.95",
+      "threshold": 0.435,
+      "dev_recall": 0.8179581795817957,
+      "dev_precision": 0.9514738411385025,
+      "dev_fpr": 0.0014663388967956182,
+      "dev_f1": 0.8796439306231231
+    },
+    "D": {
+      "name": "Coverage-first (reference)",
+      "rule": "precision max, recall >= 0.90",
+      "threshold": 0.07,
+      "dev_recall": 0.902829028290283,
+      "dev_precision": 0.45677404174299757,
+      "dev_fpr": 0.03765040755595808,
+      "dev_f1": 0.6066257826484597
+    }
+  },
+  "development_evidence_md5": {
+    "dev_candidate_summary.csv": "26fceed70e59e00049c5d13e28c95763",
+    "dev_threshold_sweep.csv": "cc7c898e368b0f12a5d3cff82ee4ed96",
+    "dev_operating_points.csv": "4b551abda4818f11bcea66edc90d8795",
+    "dev_cost_analysis.csv": "1f71b47fc980e0ed49e9a6efce335c68",
+    "dev_model_comparison_bootstrap.csv": "7d164f61d6576ab156b2f459def20610",
+    "dev_threshold_stability.csv": "16b336bbe25ca916c72dbc290d22d120",
+    "dev_segment_errors.csv": "dd7fe5e3b6df9699ffcef4874db317a4",
+    "dev_error_records.csv": "df6226f8b67238b8b62daa35b8a88d83"
+  },
+  "test_set_opened_before_freeze": false,
+  "note": "Scores are decision-support signals, not calibrated probabilities or guaranteed forecasts. Thresholds were chosen on out-of-fold scores of models trained on 6,400 rows; the final model is trained on all 8,000 rows."
+}

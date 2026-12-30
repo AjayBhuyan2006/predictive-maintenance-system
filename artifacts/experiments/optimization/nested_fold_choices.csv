@@ -1,0 +1,16 @@
+model,outer fold,chosen settings,tuning-CV AP (inner),held-out AP (outer)
+Random Forest,1,"n_estimators=400, min_samples_split=2, min_samples_leaf=2, max_features=1.0, max_depth=6, class_weight=None",0.9079016146741327,0.9525035144759063
+Random Forest,2,"n_estimators=400, min_samples_split=2, min_samples_leaf=2, max_features=1.0, max_depth=6, class_weight=None",0.9112586008644007,0.9016361300230167
+Random Forest,3,"n_estimators=400, min_samples_split=2, min_samples_leaf=2, max_features=1.0, max_depth=6, class_weight=None",0.9257279430954818,0.8899309175836133
+Random Forest,4,"n_estimators=400, min_samples_split=2, min_samples_leaf=2, max_features=1.0, max_depth=6, class_weight=None",0.9154733568056904,0.9239929647902533
+Random Forest,5,"n_estimators=400, min_samples_split=2, min_samples_leaf=2, max_features=1.0, max_depth=6, class_weight=None",0.9260229636651153,0.9043223976169091
+XGBoost,1,"subsample=0.6, scale_pos_weight=5.34, n_estimators=200, min_child_weight=5, max_depth=6, learning_rate=0.03, colsample_bytree=1.0",0.8514687800649057,0.9238844699222081
+XGBoost,2,"subsample=0.6, scale_pos_weight=28.49, n_estimators=300, min_child_weight=3, max_depth=6, learning_rate=0.03, colsample_bytree=1.0",0.8764469524829243,0.8229262351196954
+XGBoost,3,"subsample=1.0, scale_pos_weight=5.34, n_estimators=500, min_child_weight=1, max_depth=5, learning_rate=0.05, colsample_bytree=0.6",0.8839283080551202,0.8619238626971268
+XGBoost,4,"subsample=1.0, scale_pos_weight=1.0, n_estimators=200, min_child_weight=1, max_depth=2, learning_rate=0.2, colsample_bytree=0.8",0.8731316359877992,0.7894607407425708
+XGBoost,5,"subsample=0.6, scale_pos_weight=5.35, n_estimators=200, min_child_weight=5, max_depth=6, learning_rate=0.03, colsample_bytree=1.0",0.8776133501388399,0.89024899065541
+Logistic Regression,1,"C=1, class_weight=None, l1_ratio=0.0",0.5300905259903422,0.5484980350383037
+Logistic Regression,2,"C=1, class_weight=None, l1_ratio=1.0",0.5495453203286959,0.5190608667031825
+Logistic Regression,3,"C=1, class_weight=None, l1_ratio=1.0",0.5536781295059566,0.5090695366097833
+Logistic Regression,4,"C=10, class_weight=None, l1_ratio=0.0",0.5370611623749809,0.5675899895950024
+Logistic Regression,5,"C=1, class_weight=None, l1_ratio=1.0",0.5401542447786949,0.5360347680810914

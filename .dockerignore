@@ -1,0 +1,12 @@
+# Everything is excluded unless the backend image needs it, so secrets and data cannot slip in.
+*
+!requirements-backend.txt
+!src
+!alembic
+!alembic.ini
+!create_user.py
+!docker/start.py
+!artifacts/production
+artifacts/production/versions
+**/__pycache__
+**/*.pyc

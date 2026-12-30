@@ -1,0 +1,13 @@
+imbalance handling,model A,model B,mean PR-AUC diff (A - B),std of diff,A wins in % of folds
+Original distribution,Random Forest,Decision Tree,0.009504759712374982,0.013805735643751316,80.0
+Original distribution,Random Forest,XGBoost,0.03618139212971843,0.01868394708887181,100.0
+Original distribution,Decision Tree,XGBoost,0.026676632417343454,0.026283118442808583,86.66666666666667
+Original distribution,Random Forest,Logistic Regression,0.3596337981386425,0.04934182193437346,100.0
+Class weights,Random Forest,Decision Tree,0.053919065976640396,0.0343638525654012,93.33333333333333
+Class weights,Random Forest,XGBoost,0.02929508013624556,0.0203506288382835,100.0
+Class weights,Decision Tree,XGBoost,-0.02462398584039483,0.039918844866588955,33.33333333333333
+Class weights,Random Forest,Logistic Regression,0.3831894327235182,0.049634492304634174,100.0
+Oversampling (in pipeline),Random Forest,Decision Tree,0.06737289591819558,0.03596628726922023,93.33333333333333
+Oversampling (in pipeline),Random Forest,XGBoost,0.006158532466001273,0.015500558291535644,60.0
+Oversampling (in pipeline),Decision Tree,XGBoost,-0.061214363452194304,0.042501916055184066,6.666666666666667
+Oversampling (in pipeline),Random Forest,Logistic Regression,0.38665916702091546,0.04953054591579353,100.0

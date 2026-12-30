@@ -1,0 +1,3 @@
+# Keep bytes exactly as committed: data and model files are verified by SHA-256.
+* -text
+*.joblib binary

@@ -1,0 +1,24 @@
+{
+  "current_version": "1.0.1",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "created_at_utc": "2026-12-17T09:47:10+00:00",
+      "artifact_sha256": "89d2828f529321d93119cd40d78f779c9953f68991b9ef68ae6a212c9db097dd",
+      "path": "versions/v1.0.0",
+      "status": "superseded",
+      "scikit_learn": "1.9.1",
+      "build_reason": "Initial packaging of the Phase 5 selected model, which had never been saved as a fitted pipeline.",
+      "note": "Needs scikit-learn 1.9.x to load. Superseded by 1.0.1, which gives identical predictions on all 8,000 training rows (same settings and data, rebuilt for scikit-learn 1.10)."
+    },
+    {
+      "version": "1.0.1",
+      "created_at_utc": "2026-12-19T08:50:40+00:00",
+      "artifact_sha256": "03c8850e097666affc76e0fd291619a48d225dfe415c5a69f51b7b3ae9a55f95",
+      "path": "versions/v1.0.1",
+      "status": "current",
+      "scikit_learn": "1.10.0",
+      "build_reason": "Rebuilt with scikit-learn 1.10.0: v1.0.0 was built with 1.9.1 and cannot be loaded by 1.10.0. Same Phase 5 settings and training data."
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+name: predictive-maintenance
+
+x-logging: &logging
+  driver: json-file
+  options: { max-size: "10m", max-file: "3" }
+
+services:
+  database:
+    image: ${POSTGRES_IMAGE:-postgres:16-alpine}
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-predictive_maintenance}
+      POSTGRES_USER: ${POSTGRES_USER:-pm_app}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      # -h forces TCP: the temporary server used during first initialisation does not listen there.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+    networks: [data]            # not published to the host
+    restart: unless-stopped
+    logging: *logging
+
+  backend:
+    build: .
+    image: predictive-maintenance-backend:${APP_VERSION:-0.2.0}
+    environment:
+      PM_ENV: production
+      PM_FORWARDED_ALLOW_IPS: "*"      # requests arrive through the nginx container
+      PM_LOG_LEVEL: ${PM_LOG_LEVEL:-INFO}
+      PM_DB_HOST: database
+      PM_DB_PORT: 5432
+      PM_DB_NAME: ${POSTGRES_DB:-predictive_maintenance}
+      PM_DB_USER: ${POSTGRES_USER:-pm_app}
+      PM_DB_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      PM_RUN_MIGRATIONS: ${PM_RUN_MIGRATIONS:-true}
+      PM_MODEL_DIR: ${DOCKER_MODEL_DIR:-/app/artifacts/production}
+      PM_ALERT_MIN_RISK_LEVEL: ${PM_ALERT_MIN_RISK_LEVEL:-HIGH}
+      PM_CORS_ORIGINS: ${DOCKER_CORS_ORIGINS:-}
+    ports:
+      - "127.0.0.1:${BACKEND_PORT:-8001}:8000"
+    depends_on:
+      database:
+        condition: service_healthy
+    networks: [data, web]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    restart: unless-stopped
+    logging: *logging
+
+  frontend:
+    build: ./frontend
+    image: predictive-maintenance-frontend:${APP_VERSION:-0.2.0}
+    ports:
+      - "${FRONTEND_BIND:-127.0.0.1}:${FRONTEND_PORT:-8080}:8080"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks: [web]             # cannot reach the database
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    restart: unless-stopped
+    logging: *logging
+
+networks:
+  web:
+  data:
+
+volumes:
+  pgdata:

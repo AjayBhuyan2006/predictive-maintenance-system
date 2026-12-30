@@ -1,0 +1,58 @@
+{
+  "phase": "Phase 5 - model optimisation and explainability",
+  "status": "CANDIDATE. Tuned and validated on training data only. The held-out test set has NOT been used in Phase 5; confirm once in a later phase.",
+  "test_set_used": false,
+  "selected_model": "Random Forest",
+  "best_hyperparameters": {
+    "n_estimators": 400,
+    "min_samples_split": 2,
+    "min_samples_leaf": 2,
+    "max_features": 1.0,
+    "max_depth": 6,
+    "class_weight": null
+  },
+  "primary_operating_point": "A",
+  "primary_objective": "recall max, false-alarm rate <= 0.5 %",
+  "thresholds": {
+    "A": 0.215,
+    "B": 0.535,
+    "C": 0.395
+  },
+  "threshold_chosen_on": "nested out-of-fold scores (rows never seen by the model or by its tuning), bootstrap median over 300 resamples",
+  "expected_validation_performance_at_A": {
+    "recall": 0.8523985239852399,
+    "recall_95_ci": "0.81-0.89",
+    "precision": 0.9094488188976378,
+    "precision_95_ci": "0.87-0.94",
+    "false_alarm_rate": 0.0029758054082028723,
+    "false_negatives_per_8000": 40,
+    "false_positives_per_8000": 23
+  },
+  "nested_validation": {
+    "held_out_pr_auc": 0.9136395277612269,
+    "held_out_roc_auc": 0.971996969290433,
+    "baseline_pr_auc": 0.8992820518879585
+  },
+  "selection_rule": [
+    "Eligible if PR-AUC leader or tied (95% paired bootstrap CI includes 0)",
+    "Then higher recall at the 0.5% false-alarm budget",
+    "Then smaller search optimism / more stable folds",
+    "Then interpretability and compute; accuracy never used"
+  ],
+  "eligibility": {
+    "Random Forest": "leader",
+    "XGBoost": "clearly worse",
+    "Logistic Regression": "clearly worse"
+  },
+  "phase4_reference": {
+    "model": "Random Forest",
+    "threshold_A": 0.305,
+    "note": "Thresholds are model specific; the Phase 4 threshold must not be reused for the tuned model."
+  },
+  "caveats": [
+    "Scores are decision-support signals, not calibrated probabilities or guaranteed forecasts.",
+    "Thresholds come from models trained on 6,400 rows and are applied to a model trained on 8,000 rows.",
+    "SHAP and importances describe the model, not causes of failure.",
+    "The test set was opened once in Phase 4; a further evaluation of this candidate is a second use of it."
+  ]
+}

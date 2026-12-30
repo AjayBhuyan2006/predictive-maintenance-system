@@ -1,0 +1,56 @@
+{
+  "target": "Machine failure",
+  "input_columns_after_cleaning": [
+    "Type",
+    "Air temperature [K]",
+    "Process temperature [K]",
+    "Rotational speed [rpm]",
+    "Torque [Nm]",
+    "Tool wear [min]"
+  ],
+  "engineered_features": {
+    "temp_diff": "Process temperature [K] - Air temperature [K]",
+    "power_w": "Torque [Nm] * Rotational speed [rpm] * 2*pi/60",
+    "strain": "Tool wear [min] * Torque [Nm]",
+    "wear_over_200": "1 if Tool wear [min] >= 200 else 0"
+  },
+  "final_model_input_columns": [
+    "Air temperature [K]",
+    "Process temperature [K]",
+    "Rotational speed [rpm]",
+    "Torque [Nm]",
+    "Tool wear [min]",
+    "temp_diff",
+    "power_w",
+    "strain",
+    "wear_over_200",
+    "Type_L",
+    "Type_M",
+    "Type_H"
+  ],
+  "scaled_columns": [
+    "Air temperature [K]",
+    "Process temperature [K]",
+    "Rotational speed [rpm]",
+    "Torque [Nm]",
+    "Tool wear [min]",
+    "temp_diff",
+    "power_w",
+    "strain"
+  ],
+  "unscaled_columns": [
+    "wear_over_200",
+    "Type_L",
+    "Type_M",
+    "Type_H"
+  ],
+  "excluded_columns": {
+    "UDI": "identifier",
+    "Product ID": "identifier",
+    "TWF": "failure mode - target leakage",
+    "HDF": "failure mode - target leakage",
+    "PWF": "failure mode - target leakage",
+    "OSF": "failure mode - target leakage",
+    "RNF": "failure mode - target leakage"
+  }
+}

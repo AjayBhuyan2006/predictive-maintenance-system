@@ -1,0 +1,14 @@
+# Direct runtime dependencies of the backend image. The full pinned set is requirements-backend.txt.
+numpy==2.5.5
+pandas==3.1.2
+scikit-learn==1.10.0
+scipy==1.18.1
+joblib==1.6.0
+shap==0.54.1
+fastapi==0.169.0
+uvicorn==0.58.0
+pydantic==2.14.4
+sqlalchemy==2.1.10
+alembic==1.20.1
+psycopg[binary]==3.3.11
+python-dotenv==1.2.5

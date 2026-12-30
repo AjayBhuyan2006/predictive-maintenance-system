@@ -1,0 +1,45 @@
+{
+  "Random Forest": {
+    "best_params": {
+      "n_estimators": 400,
+      "min_samples_split": 2,
+      "min_samples_leaf": 2,
+      "max_features": 1.0,
+      "max_depth": 6,
+      "class_weight": null
+    },
+    "tuning_cv_average_precision": 0.921150633660701,
+    "settings_tried": 20,
+    "search": "RandomizedSearchCV",
+    "inner_cv": "StratifiedKFold(3, shuffle=True, random_state=42)",
+    "scoring": "average_precision (refit); recall at 0.5% FPR recorded"
+  },
+  "XGBoost": {
+    "best_params": {
+      "subsample": 0.8,
+      "scale_pos_weight": 1.0,
+      "n_estimators": 100,
+      "min_child_weight": 3,
+      "max_depth": 5,
+      "learning_rate": 0.05,
+      "colsample_bytree": 1.0
+    },
+    "tuning_cv_average_precision": 0.8844158642999519,
+    "settings_tried": 30,
+    "search": "RandomizedSearchCV",
+    "inner_cv": "StratifiedKFold(3, shuffle=True, random_state=42)",
+    "scoring": "average_precision (refit); recall at 0.5% FPR recorded"
+  },
+  "Logistic Regression": {
+    "best_params": {
+      "C": 1,
+      "class_weight": null,
+      "l1_ratio": 0.0
+    },
+    "tuning_cv_average_precision": 0.543168502839887,
+    "settings_tried": 20,
+    "search": "GridSearchCV",
+    "inner_cv": "StratifiedKFold(3, shuffle=True, random_state=42)",
+    "scoring": "average_precision (refit); recall at 0.5% FPR recorded"
+  }
+}

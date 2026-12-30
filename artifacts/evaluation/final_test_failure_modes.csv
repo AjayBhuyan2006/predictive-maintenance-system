@@ -1,0 +1,8 @@
+mode,caught (TP),missed (FN),recall
+HDF,27,1,0.9642857142857143
+HDF+PWF,1,0,1.0
+OSF,15,0,1.0
+PWF,12,0,1.0
+TWF,1,8,0.1111111111111111
+TWF+OSF,1,0,1.0
+none flagged,0,2,0.0

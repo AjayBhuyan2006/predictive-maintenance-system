@@ -1,0 +1,21 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Environments, builds, caches
+venv/
+.venv/
+node_modules/
+dist/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.vite/
+.ipynb_checkpoints/
+.coverage
+
+# Database backups and logs
+*.dump
+*.log

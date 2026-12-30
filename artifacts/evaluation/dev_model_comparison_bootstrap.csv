@@ -1,0 +1,5 @@
+metric,model,reference,mean difference (model - reference),95% CI low,95% CI high,separable from reference?
+PR-AUC (average precision),Random Forest,Decision Tree,-0.0032403910602357825,-0.014849039179190065,0.010499283545583542,no (tied)
+PR-AUC (average precision),XGBoost,Decision Tree,-0.017471535509192934,-0.033715371921634735,-0.0019983017174476764,"yes, worse"
+ROC-AUC,Random Forest,Decision Tree,0.008775488300878603,-0.002797545927328862,0.02252250354370556,no (tied)
+ROC-AUC,XGBoost,Decision Tree,0.006830979695487212,-0.0024848906142057063,0.018690622942586055,no (tied)

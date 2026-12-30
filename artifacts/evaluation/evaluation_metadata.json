@@ -1,0 +1,58 @@
+{
+  "phase": "Phase 4 - model evaluation and error analysis",
+  "protocol": {
+    "development_data": "train.csv, out-of-fold predictions (5-fold x 3 repeats, random_state=42)",
+    "decision_frozen_before_test": true,
+    "test_set_evaluations": 1,
+    "models_evaluated_on_test": 1
+  },
+  "candidates": {
+    "Random Forest": "none",
+    "Decision Tree": "none",
+    "XGBoost": "oversample"
+  },
+  "reference_model": {
+    "Logistic Regression": "none"
+  },
+  "versions": {
+    "pandas": "3.0.6",
+    "numpy": "2.5.4",
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.4.1"
+  },
+  "figures": {
+    "confusion_matrices": [
+      "cm_candidates_default_threshold.png",
+      "cm_candidates_operating_points.png"
+    ],
+    "precision_recall": [
+      "pr_curve_random_forest_operating_points.png",
+      "pr_curves_candidates.png",
+      "precision_recall_vs_threshold.png"
+    ],
+    "roc_curves": [
+      "roc_curves_candidates.png",
+      "roc_vs_precision_at_low_fpr.png"
+    ],
+    "threshold_analysis": [
+      "cost_vs_threshold_random_forest.png",
+      "false_alarms_and_misses_vs_threshold.png",
+      "false_alarms_per_failure_caught.png",
+      "fpr_fnr_vs_threshold.png",
+      "score_distributions_random_forest.png",
+      "threshold_stability_random_forest.png"
+    ],
+    "error_analysis": [
+      "error_locations_in_operating_space.png",
+      "error_rates_by_segment.png",
+      "failures_caught_and_missed_by_mode.png",
+      "sensor_patterns_by_outcome.png"
+    ],
+    "final_test": [
+      "cm_test_operating_points.png",
+      "test_curves_and_operating_points_vs_development.png"
+    ]
+  },
+  "disclaimer": "Model outputs are decision-support signals, not guaranteed predictions of machine failure.",
+  "process_note": "The notebook was executed end-to-end more than once during development (a plotting bug in the final-test figure cell and later text corrections). Each execution regenerated the frozen decision deterministically from development data; the frozen model and thresholds were verified identical to those of the first execution. No decision was changed after any test result was seen. The 'test_set_evaluations: 1' field describes the final saved run."
+}

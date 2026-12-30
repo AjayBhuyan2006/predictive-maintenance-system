@@ -1,0 +1,21 @@
+{
+  "random_state": 42,
+  "test_size": 0.2,
+  "stratified_on": "Machine failure",
+  "full_dataset": {
+    "rows": 10000,
+    "failures": 339
+  },
+  "train": {
+    "rows": 8000,
+    "failures": 271,
+    "failure_percent": 3.388
+  },
+  "test": {
+    "rows": 2000,
+    "failures": 68,
+    "failure_percent": 3.4
+  },
+  "resampling_applied_to_saved_data": false,
+  "scaler_fitted_on": "training data only"
+}

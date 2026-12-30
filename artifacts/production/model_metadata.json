@@ -1,0 +1,360 @@
+{
+  "model_name": "predictive-maintenance-failure-classifier",
+  "model_version": "1.0.1",
+  "created_at_utc": "2026-12-19T08:50:40+00:00",
+  "algorithm": "RandomForestClassifier (scikit-learn) inside a feature-engineering + encoding pipeline",
+  "task": "Score between 0 and 1 for how much a machine-run resembles past failures (Machine failure = 1).",
+  "hyperparameters": {
+    "n_estimators": 400,
+    "min_samples_split": 2,
+    "min_samples_leaf": 2,
+    "max_features": 1.0,
+    "max_depth": 6,
+    "class_weight": null
+  },
+  "random_state": 42,
+  "provenance": {
+    "selection_file": "artifacts/experiments/optimization/final_selection.json",
+    "selected_in": "Phase 5",
+    "build_reason": "Rebuilt with scikit-learn 1.10.0: v1.0.0 was built with 1.9.1 and cannot be loaded by 1.10.0. Same Phase 5 settings and training data.",
+    "training_note": "Fitted from the Phase 5 selected configuration. No new hyper-parameter search; the held-out test set is not used."
+  },
+  "training_data": {
+    "file": "data/processed/train.csv",
+    "sha256": "e22472be665958df9e97d3781be53e37c18d236992409c1ec4f1c5bdbc1f85ef",
+    "rows": 8000,
+    "failures": 271,
+    "failure_rate": 0.0339
+  },
+  "feature_schema": {
+    "features": [
+      {
+        "name": "Type",
+        "alias": "type",
+        "kind": "category",
+        "allowed_values": [
+          "L",
+          "M",
+          "H"
+        ],
+        "description": "Product quality variant: L (low), M (medium) or H (high)"
+      },
+      {
+        "name": "Air temperature [K]",
+        "alias": "air_temperature_k",
+        "kind": "number",
+        "unit": "K",
+        "plausible_min": 250.0,
+        "plausible_max": 350.0,
+        "min_inclusive": true,
+        "description": "Surrounding air temperature",
+        "training_min": 295.3,
+        "training_max": 304.5
+      },
+      {
+        "name": "Process temperature [K]",
+        "alias": "process_temperature_k",
+        "kind": "number",
+        "unit": "K",
+        "plausible_min": 250.0,
+        "plausible_max": 400.0,
+        "min_inclusive": true,
+        "description": "Temperature of the machining process",
+        "training_min": 305.7,
+        "training_max": 313.8
+      },
+      {
+        "name": "Rotational speed [rpm]",
+        "alias": "rotational_speed_rpm",
+        "kind": "number",
+        "unit": "rpm",
+        "plausible_min": 0.0,
+        "plausible_max": 20000.0,
+        "min_inclusive": false,
+        "description": "Rotational speed of the tool",
+        "training_min": 1168.0,
+        "training_max": 2886.0
+      },
+      {
+        "name": "Torque [Nm]",
+        "alias": "torque_nm",
+        "kind": "number",
+        "unit": "Nm",
+        "plausible_min": 0.0,
+        "plausible_max": 1000.0,
+        "min_inclusive": false,
+        "description": "Torque applied by the machine",
+        "training_min": 3.8,
+        "training_max": 76.6
+      },
+      {
+        "name": "Tool wear [min]",
+        "alias": "tool_wear_min",
+        "kind": "number",
+        "unit": "min",
+        "plausible_min": 0.0,
+        "plausible_max": 5000.0,
+        "min_inclusive": true,
+        "description": "Minutes the current tool has been in use",
+        "training_min": 0.0,
+        "training_max": 253.0
+      }
+    ],
+    "feature_order": [
+      "Type",
+      "Air temperature [K]",
+      "Process temperature [K]",
+      "Rotational speed [rpm]",
+      "Torque [Nm]",
+      "Tool wear [min]"
+    ],
+    "temp_gap_training_range": [
+      7.599999999999966,
+      12.100000000000023
+    ],
+    "rejected_columns": {
+      "UDI": "row identifier, not a machine measurement",
+      "Product ID": "row identifier, not a machine measurement",
+      "Machine failure": "this is the target the model predicts",
+      "TWF": "failure-mode flag: part of the target definition (data leakage)",
+      "HDF": "failure-mode flag: part of the target definition (data leakage)",
+      "PWF": "failure-mode flag: part of the target definition (data leakage)",
+      "OSF": "failure-mode flag: part of the target definition (data leakage)",
+      "RNF": "failure-mode flag: part of the target definition (data leakage)"
+    }
+  },
+  "engineered_features": {
+    "temp_diff": "Process temperature - Air temperature [K]",
+    "power_w": "Torque [Nm] * Rotational speed [rpm] * 2*pi/60 [W]",
+    "strain": "Tool wear [min] * Torque [Nm]",
+    "wear_over_200": "1 if Tool wear >= 200 min, else 0"
+  },
+  "model_input_columns_after_preprocessing": [
+    "Air temperature [K]",
+    "Process temperature [K]",
+    "Rotational speed [rpm]",
+    "Torque [Nm]",
+    "Tool wear [min]",
+    "temp_diff",
+    "power_w",
+    "strain",
+    "wear_over_200",
+    "Type_L",
+    "Type_M",
+    "Type_H"
+  ],
+  "operating_thresholds": {
+    "default_objective": "A",
+    "objectives": {
+      "A": {
+        "threshold": 0.215,
+        "objective": "Inspection-budget early warning: at most ~0.5 % of healthy runs raise a false alarm; catch as many failures as possible (default)",
+        "validation_nested_cv": {
+          "recall": 0.8524,
+          "recall_95_ci": "0.81-0.89",
+          "precision": 0.9094,
+          "precision_95_ci": "0.87-0.94",
+          "false_negatives_per_8000": 40,
+          "false_positives_per_8000": 23
+        }
+      },
+      "B": {
+        "threshold": 0.535,
+        "objective": "Balanced: maximise F1",
+        "validation_nested_cv": {
+          "recall": 0.8192,
+          "recall_95_ci": "0.77-0.86",
+          "precision": 0.9867,
+          "precision_95_ci": "0.96-1.00",
+          "false_negatives_per_8000": 49,
+          "false_positives_per_8000": 3
+        }
+      },
+      "C": {
+        "threshold": 0.395,
+        "objective": "Alarm-trust first: precision of at least 0.95",
+        "validation_nested_cv": {
+          "recall": 0.8303,
+          "recall_95_ci": "0.78-0.87",
+          "precision": 0.9574,
+          "precision_95_ci": "0.92-0.98",
+          "false_negatives_per_8000": 46,
+          "false_positives_per_8000": 10
+        }
+      }
+    },
+    "note": "A prediction is a failure alert when the score is at or above the threshold of the chosen objective."
+  },
+  "risk_bands": [
+    {
+      "name": "LOW",
+      "lower": 0.0,
+      "upper": 0.05,
+      "description": "Score below 0.05. The lowest-risk band. Out-of-fold validation: 17 of 7393 machine-runs in this band were real failures (0.2 %). These rates depend on this dataset's 3.4 % failure mix and are not guarantees.",
+      "validation_rows": 7393,
+      "validation_failures": 17,
+      "validation_failure_rate": 0.0023
+    },
+    {
+      "name": "MEDIUM",
+      "lower": 0.05,
+      "upper": 0.215,
+      "description": "Score from 0.05 up to the alert threshold 0.215. Not an alert, but above the lowest band: worth watching. Out-of-fold validation: 23 of 353 machine-runs in this band were real failures (6.5 %). These rates depend on this dataset's 3.4 % failure mix and are not guarantees.",
+      "validation_rows": 353,
+      "validation_failures": 23,
+      "validation_failure_rate": 0.0652
+    },
+    {
+      "name": "HIGH",
+      "lower": 0.215,
+      "upper": 0.535,
+      "description": "Score from the alert threshold 0.215 (objective A) up to 0.535. Raises a failure alert. Out-of-fold validation: 9 of 29 machine-runs in this band were real failures (31.0 %). These rates depend on this dataset's 3.4 % failure mix and are not guarantees.",
+      "validation_rows": 29,
+      "validation_failures": 9,
+      "validation_failure_rate": 0.3103
+    },
+    {
+      "name": "CRITICAL",
+      "lower": 0.535,
+      "upper": 1.0,
+      "description": "Score of 0.535 or more (the precision-first threshold, objective B). Raises a failure alert; in validation almost all such alerts were real failures. Out-of-fold validation: 222 of 225 machine-runs in this band were real failures (98.7 %). These rates depend on this dataset's 3.4 % failure mix and are not guarantees.",
+      "validation_rows": 225,
+      "validation_failures": 222,
+      "validation_failure_rate": 0.9867
+    }
+  ],
+  "calibration": {
+    "calibrated": false,
+    "note": "The failure_probability is the Random Forest's score (the share of trees voting for failure). It ranks machine-runs well, but it is NOT a calibrated real-world probability of failure: in this dataset only 3.4 % of machine-runs fail, and the model was never calibrated. Use the table to see how scores related to observed failure rates in validation.",
+    "method": "5-fold stratified out-of-fold scores of the production configuration on the 8,000 training rows",
+    "table": [
+      {
+        "lower": 0.0,
+        "upper": 0.05,
+        "rows": 7393,
+        "failures": 17,
+        "observed_failure_rate": 0.0023,
+        "mean_score": 0.0017
+      },
+      {
+        "lower": 0.05,
+        "upper": 0.1,
+        "rows": 303,
+        "failures": 20,
+        "observed_failure_rate": 0.066,
+        "mean_score": 0.0678
+      },
+      {
+        "lower": 0.1,
+        "upper": 0.215,
+        "rows": 50,
+        "failures": 3,
+        "observed_failure_rate": 0.06,
+        "mean_score": 0.1384
+      },
+      {
+        "lower": 0.215,
+        "upper": 0.3,
+        "rows": 10,
+        "failures": 3,
+        "observed_failure_rate": 0.3,
+        "mean_score": 0.243
+      },
+      {
+        "lower": 0.3,
+        "upper": 0.395,
+        "rows": 9,
+        "failures": 3,
+        "observed_failure_rate": 0.3333,
+        "mean_score": 0.3321
+      },
+      {
+        "lower": 0.395,
+        "upper": 0.535,
+        "rows": 10,
+        "failures": 3,
+        "observed_failure_rate": 0.3,
+        "mean_score": 0.4664
+      },
+      {
+        "lower": 0.535,
+        "upper": 0.7,
+        "rows": 8,
+        "failures": 5,
+        "observed_failure_rate": 0.625,
+        "mean_score": 0.5504
+      },
+      {
+        "lower": 0.7,
+        "upper": 0.9,
+        "rows": 9,
+        "failures": 9,
+        "observed_failure_rate": 1.0,
+        "mean_score": 0.8178
+      },
+      {
+        "lower": 0.9,
+        "upper": 1.0,
+        "rows": 208,
+        "failures": 208,
+        "observed_failure_rate": 1.0,
+        "mean_score": 0.9928
+      }
+    ]
+  },
+  "metrics": {
+    "validation_nested_cv": {
+      "source": "Phase 5 nested cross-validation on the training split (honest estimate: tuning never saw the held-out folds)",
+      "held_out_pr_auc": 0.9136,
+      "held_out_roc_auc": 0.972,
+      "untuned_baseline_pr_auc": 0.8993
+    },
+    "validation_out_of_fold_production_config": {
+      "roc_auc": 0.972,
+      "pr_auc": 0.9136,
+      "threshold": 0.215,
+      "recall": 0.8524,
+      "precision": 0.9094,
+      "false_alarm_rate": 0.003,
+      "false_negatives": 40,
+      "false_positives": 23,
+      "rows": 8000,
+      "note": "5-fold out-of-fold scores of this exact configuration; slightly optimistic because the settings were chosen on these rows"
+    },
+    "training_set_resubstitution": {
+      "roc_auc": 0.9922,
+      "pr_auc": 0.9453,
+      "threshold": 0.215,
+      "recall": 0.8672,
+      "precision": 0.94,
+      "false_alarm_rate": 0.0019,
+      "false_negatives": 36,
+      "false_positives": 15,
+      "rows": 8000,
+      "note": "OPTIMISTIC: the model was trained on these rows. Shown only to verify the build; never quote it as performance."
+    }
+  },
+  "evaluation_status": {
+    "held_out_test_set_evaluated_for_this_model": false,
+    "note": "Phase 4 evaluated the untuned baseline forest on the test set, not this tuned model. A confirmation on the held-out test set is still pending."
+  },
+  "limitations": [
+    "Trained on the synthetic AI4I 2020 dataset: failures follow documented rules, so real machines will be less predictable.",
+    "failure_probability is an uncalibrated model score, not a guaranteed real-world chance of failure.",
+    "About 15 % of failures (random failures, tool-wear failures at a random moment, failures with no recorded cause) cannot be recognised from these sensors.",
+    "Valid only for the six inputs and the machine types L, M and H; inputs outside the training range are extrapolations (a warning is returned).",
+    "Outputs are decision-support signals, not guaranteed forecasts of machine failure."
+  ],
+  "library_versions": {
+    "python": "3.12.3",
+    "scikit-learn": "1.10.0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "joblib": "1.6.0"
+  },
+  "artifact": {
+    "file": "predictive_maintenance_model.joblib",
+    "sha256": "03c8850e097666affc76e0fd291619a48d225dfe415c5a69f51b7b3ae9a55f95",
+    "size_bytes": 1415164
+  }
+}
