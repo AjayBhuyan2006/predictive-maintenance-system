@@ -9,12 +9,13 @@ import { PredictionTable } from '../components/predictions/PredictionTable'
 import { AuthProvider } from '../hooks/useAuth'
 import { ToastProvider } from '../hooks/useToast'
 import { toApiError } from '../services/http'
+import * as auth from '../services/auth'
 import * as machines from '../services/machines'
 import * as readings from '../services/readings'
 import { validateReading } from '../utils/validation'
 
 vi.mock('../services/auth', () => ({
-  restoreSession: vi.fn(() => sessionStorage.getItem('user')), logout: vi.fn(), login: vi.fn(),
+  restoreSession: vi.fn(() => sessionStorage.getItem('user')), logout: vi.fn(), login: vi.fn(), register: vi.fn(),
   health: vi.fn(() => Promise.resolve({ status: 'ok' })),
 }))
 vi.mock('../services/machines', () => ({ listAllMachines: vi.fn(), createMachine: vi.fn(), updateMachine: vi.fn(), retireMachine: vi.fn(), getMachine: vi.fn() }))
@@ -33,6 +34,17 @@ test('a protected page redirects to login, which validates its fields', async ()
   await userEvent.click(await screen.findByRole('button', { name: 'Log in' }))
   expect(screen.getByText('Enter a valid email address.')).toBeTruthy()
   expect(screen.getByText('Password is required.')).toBeTruthy()
+})
+
+test('register page checks that the passwords match before sending', async () => {
+  open('/register')
+  await userEvent.type(await screen.findByLabelText('Name'), 'A')
+  await userEvent.type(screen.getByLabelText('Email'), 'a@example.test')
+  await userEvent.type(screen.getByLabelText(/^Password/), 'a-long-password-1')
+  await userEvent.type(screen.getByLabelText('Repeat password'), 'different')
+  await userEvent.click(screen.getByRole('button', { name: 'Create account' }))
+  expect(screen.getByText('The passwords do not match.')).toBeTruthy()
+  expect(auth.register).not.toHaveBeenCalled()
 })
 
 test('machines page lists, searches and shows an empty result', async () => {

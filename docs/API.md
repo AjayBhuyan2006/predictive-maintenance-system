@@ -5,7 +5,8 @@ Base path `/api/v1`. Interactive documentation: <http://127.0.0.1:8000/docs>.
 ## Login and roles
 
 Every endpoint except `/health` uses HTTP Basic (email and password; in Swagger click **Authorize**).
-Users are created with `create_user.py`. Basic sends the password with each request, so use HTTPS for anything
+Users are created with `create_user.py`, or, when `PM_ALLOW_REGISTRATION=true`, through
+`POST /auth/register` (`name`, `email`, `password`; no login; always a viewer; 10 attempts per address per hour). Basic sends the password with each request, so use HTTPS for anything
 beyond your own computer. Five failed logins per address and email in a minute are answered with 429.
 
 | Role | May |

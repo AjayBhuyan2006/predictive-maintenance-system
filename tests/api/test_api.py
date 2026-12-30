@@ -136,7 +136,7 @@ def test_swagger_and_openapi(client):
     assert set(paths) == {"/api/v1/health", "/api/v1/model/info", URL, f"{URL}/explain", f"{URL}/{{prediction_id}}",
                           m, f"{m}/{{machine_id}}", f"{m}/{{machine_id}}/readings", f"{m}/{{machine_id}}/predictions",
                           "/api/v1/readings/{reading_id}", "/api/v1/alerts", "/api/v1/alerts/{alert_id}",
-                          "/api/v1/alerts/{alert_id}/status"}
+                          "/api/v1/alerts/{alert_id}/status", "/api/v1/auth/register"}
 
 
 def test_cors_only_for_configured_origins(make_client):

@@ -20,6 +20,7 @@ class Settings:
     cors_origins: tuple = ()
     database_url: str = field(default="", repr=False)     # holds the password: never logged
     alert_min_risk_level: str = "HIGH"
+    allow_registration: bool = False    # public sign-up (viewer accounts only)
 
     @classmethod
     def from_env(cls, env=None):
@@ -42,4 +43,5 @@ class Settings:
             raise ValueError(f"PM_ALERT_MIN_RISK_LEVEL must be one of {RISK_LEVELS}, got {min_risk!r}.")
 
         origins = tuple(o.strip() for o in env.get("PM_CORS_ORIGINS", "").split(",") if o.strip())
-        return cls(environment, log_level, model_dir, origins, url_from_env(env), min_risk)
+        allow_registration = env.get("PM_ALLOW_REGISTRATION", "").strip().lower() == "true"
+        return cls(environment, log_level, model_dir, origins, url_from_env(env), min_risk, allow_registration)

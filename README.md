@@ -167,6 +167,7 @@ Forgot a password: `python create_user.py --email you@example.com --reset-passwo
 | `PM_ENV`, `PM_LOG_LEVEL`, `PM_MODEL_DIR` | backend | environment label, logging, artifact folder |
 | `PM_CORS_ORIGINS` | backend | only if the browser calls the API from another origin |
 | `PM_ALERT_MIN_RISK_LEVEL` | backend | alert level without a failure prediction (default `HIGH`) |
+| `PM_ALLOW_REGISTRATION` | backend | `true` allows public sign-up of read-only accounts (default `false`) |
 | `POSTGRES_*`, `FRONTEND_PORT`, `FRONTEND_BIND`, `BACKEND_PORT` | Compose | database and ports |
 | `VITE_API_BASE_URL`, `API_PROXY_TARGET`, `FRONTEND_URL` | `frontend/.env` | API path, dev proxy, dev address |
 

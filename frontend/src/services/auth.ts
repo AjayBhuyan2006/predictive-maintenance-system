@@ -21,6 +21,9 @@ export function restoreSession(): string | null {
   }
 }
 
+/** Creates a viewer account. The server refuses if sign-up is turned off. */
+export const register = (name: string, email: string, password: string) => http.post('/auth/register', { name, email, password })
+
 export function logout() {
   sessionStorage.removeItem('pm.expired')
   sessionStorage.removeItem(KEY)

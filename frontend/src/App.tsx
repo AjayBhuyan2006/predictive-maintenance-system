@@ -10,6 +10,7 @@ const DashboardPage = lazy(() => import('./pages/DashboardPage').then((m) => ({ 
 const HistoryPage = lazy(() => import('./pages/HistoryPage').then((m) => ({ default: m.HistoryPage })))
 const LoginPage = lazy(() => import('./pages/LoginPage').then((m) => ({ default: m.LoginPage })))
 const MachineDetailsPage = lazy(() => import('./pages/MachineDetailsPage').then((m) => ({ default: m.MachineDetailsPage })))
+const RegisterPage = lazy(() => import('./pages/RegisterPage').then((m) => ({ default: m.RegisterPage })))
 const MachinesPage = lazy(() => import('./pages/MachinesPage').then((m) => ({ default: m.MachinesPage })))
 const NewPredictionPage = lazy(() => import('./pages/NewPredictionPage').then((m) => ({ default: m.NewPredictionPage })))
 
@@ -18,6 +19,7 @@ export default function App() {
     <Suspense fallback={<Skeleton />}>
     <Routes>
       <Route path="/login" element={<LoginPage />} />
+      <Route path="/register" element={<RegisterPage />} />
       <Route element={<AppLayout />}>
         <Route path="/" element={<DashboardPage />} />
         <Route path="/machines" element={<MachinesPage />} />

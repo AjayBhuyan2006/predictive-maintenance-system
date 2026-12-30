@@ -1,6 +1,6 @@
 import { Activity } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
-import { Navigate, useLocation } from 'react-router-dom'
+import { Link, Navigate, useLocation } from 'react-router-dom'
 import { Field } from '../components/common/ui'
 import { useAuth } from '../hooks/useAuth'
 import { toApiError } from '../services/http'
@@ -45,6 +45,7 @@ export function LoginPage() {
         <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={remember} onChange={(e) => setRemember(e.target.checked)} />Stay signed in after refresh (this tab only)</label>
         {errors.form && <p role="alert" className="text-sm text-red-700">{errors.form}</p>}
         <button className="btn-primary w-full" disabled={busy}>{busy ? 'Signing in…' : 'Log in'}</button>
+        <p className="text-center text-sm">No account? <Link className="text-blue-700 underline" to="/register">Create one</Link></p>
       </form>
     </main>
   )

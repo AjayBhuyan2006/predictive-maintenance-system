@@ -24,7 +24,7 @@ from .core.config import Settings
 from .core.logging import configure_logging
 from .core.rate_limit import FailedLoginLimiter
 from .dependencies import DatabaseNotConfiguredError, ModelUnavailableError, load_configured_model
-from .routes import alerts, health, machines, predictions, readings
+from .routes import alerts, auth, health, machines, predictions, readings
 from .services.errors import ConflictError, NotFoundError
 
 logger = logging.getLogger("api")
@@ -103,11 +103,12 @@ def create_app(settings=None):
         title="Predictive Maintenance API",
         version=API_VERSION,
         description="Failure predictions for machine sensor readings. Outputs are decision-support signals; "
-                    "the score is not a calibrated probability. All endpoints except /health need a login (Authorize button).",
+                    "the score is not a calibrated probability. All endpoints except /health and /auth/register need a login (Authorize button).",
         lifespan=lifespan,
     )
     app.state.settings = settings
     app.state.login_limiter = FailedLoginLimiter()
+    app.state.register_limiter = FailedLoginLimiter(max_failures=10, window_seconds=3600)
     app.state.session_factory = build_session_factory(engine) if engine is not None else None
 
     _register_error_handlers(app)
@@ -132,7 +133,7 @@ def create_app(settings=None):
                            expose_headers=["Location", "X-Request-ID"])
 
     app.include_router(health.router, prefix="/api/v1")
-    for module in (predictions, machines, readings, alerts):
+    for module in (auth, predictions, machines, readings, alerts):
         app.include_router(module.router, prefix="/api/v1")
     return app
 
